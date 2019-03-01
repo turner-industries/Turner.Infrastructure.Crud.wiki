@@ -8,15 +8,15 @@ CRUD has the following dependencies:
 - [AutoMapper](https://www.nuget.org/packages/AutoMapper/8.0.0)
 
 The following supplemental packages are also available:
-- [`Turner.Infrastructure.Crud.EntityFramework`](https://www.nuget.org/packages/Turner.Infrastructure.Crud.EntityFrameworkCore/)
-- [`Turner.Infrastructure.Crud.FluentValidation`](https://www.nuget.org/packages/Turner.Infrastructure.Crud.FluentValidation/)
-- [`Turner.Infrastructure.Crud.All`](https://www.nuget.org/packages/Turner.Infrastructure.Crud.All/)
+- [Turner.Infrastructure.Crud.EntityFramework](https://www.nuget.org/packages/Turner.Infrastructure.Crud.EntityFrameworkCore/)
+- [Turner.Infrastructure.Crud.FluentValidation](https://www.nuget.org/packages/Turner.Infrastructure.Crud.FluentValidation/)
+- [Turner.Infrastructure.Crud.All](https://www.nuget.org/packages/Turner.Infrastructure.Crud.All/)
 
 ## Library Configuration
 
 ### Quick Start
 1. Install the `Turner.Infrastructure.Crud.All` nuget package
-2. Create a CRUD initializer with the project's `SimpleInjector` container and any assemblies containing CRUD requests, validators, or other CRUD artifacts.  At very least, an (TODO: link) "interface to a data context" must be initialized. Either `UseCommonInitializer()` from `Turner.Infrastructure.Crud.All` or `UseEntityFramework()` from `Turner.Infrastructure.EntityFrameworkCore` can be used to initialize a default interface.
+2. Create a CRUD initializer with the project's `SimpleInjector` container and any assemblies containing CRUD requests, validators, or other CRUD artifacts.  At very least, an [interface to a data context](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface) must be initialized. Either `UseCommonInitializer()` from `Turner.Infrastructure.Crud.All` or `UseEntityFramework()` from `Turner.Infrastructure.EntityFrameworkCore` can be used to initialize a default interface.
 
 ```
 Crud.CreateInitializer(container, assemblies)
@@ -27,11 +27,11 @@ Crud.CreateInitializer(container, assemblies)
 ### Supplemental Packages
 #### Turner.Infrastructure.Crud.EntityFramework
 Adds the `UseEntityFramework()` configuration method to CRUD initializers.<br />
-This method will attach an Entity Framework (TODO: link) data context interface to a CRUD configuration.
+This method will attach an Entity Framework [data context interface](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface) to a CRUD configuration.
 
 #### Turner.Infrastructure.Crud.FluentValidation
 Adds the `UseFluentValidation()` configuration method to CRUD initializers.<br />
-This method will attach a default validator (TODO: link) (`IRequestValidator`) implementation to all CRUD request handlers which will attempt to run a `FluentValidation` `IValidator` on request objects.<br />
+This method will attach a default [validator](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation) (`IRequestValidator`) implementation to all CRUD request handlers which will attempt to run a `FluentValidation` `IValidator` on request objects.<br />
 These validators _will_ respect the CRUD configuration's `ValidateAllRequests()` setting.
 
 #### Turner.Infrastructure.Crud.All
