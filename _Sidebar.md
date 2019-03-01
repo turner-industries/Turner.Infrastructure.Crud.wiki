@@ -1,5 +1,10 @@
 * [Main Page](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki)
 * [Profiles](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile)
-* [Profiles](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile)
-
-* [Profiles](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile)
+  * [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors)
+  * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
+  * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
+  * [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks)
+  * [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
+  * [Request Options](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/request-options)
+* [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests)
+  * [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests)
