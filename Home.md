@@ -32,7 +32,8 @@ This method will attach an Entity Framework [data context interface](https://git
 #### Turner.Infrastructure.Crud.FluentValidation
 Adds the `UseFluentValidation()` configuration method to [CRUD initializers](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Initialization).<br />
 This method will attach a default [validator](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation) (`IRequestValidator`) implementation to all CRUD request handlers which will attempt to run a `FluentValidation` `IValidator` on request objects.<br />
-These validators _will_ respect the CRUD configuration's `ValidateAllRequests()` setting.
+These validators _will_ respect the CRUD initialization's `ValidateAllRequests()` setting.<br />
+See [the validation page](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation) for more information on request validation.
 
 #### Turner.Infrastructure.Crud.All
 Adds the `UseCommonInitialization()` configuration method to [CRUD initializers](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Initialization).<br />
