@@ -26,14 +26,14 @@ Crud.CreateInitializer(container, assemblies)
 
 ### Supplemental Packages
 #### Turner.Infrastructure.Crud.EntityFramework
-Adds the `UseEntityFramework()` configuration method to CRUD initializers.<br />
+Adds the `UseEntityFramework()` configuration method to [CRUD initializers](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Initialization).<br />
 This method will attach an Entity Framework [data context interface](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface) to a CRUD configuration.
 
 #### Turner.Infrastructure.Crud.FluentValidation
-Adds the `UseFluentValidation()` configuration method to CRUD initializers.<br />
+Adds the `UseFluentValidation()` configuration method to [CRUD initializers](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Initialization).<br />
 This method will attach a default [validator](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation) (`IRequestValidator`) implementation to all CRUD request handlers which will attempt to run a `FluentValidation` `IValidator` on request objects.<br />
 These validators _will_ respect the CRUD configuration's `ValidateAllRequests()` setting.
 
 #### Turner.Infrastructure.Crud.All
-Adds the `UseCommonInitialization()` configuration method to CRUD initializers.<br />
+Adds the `UseCommonInitialization()` configuration method to [CRUD initializers](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Initialization).<br />
 This method is equivalent to calling `UseEntityFramework()` and `UseFluentValidation()` from the above packages.
