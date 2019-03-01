@@ -1,4 +1,4 @@
-* [Main Page](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki)
+* [Home](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki)
 * [Profiles](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile)
   * [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors)
   * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
