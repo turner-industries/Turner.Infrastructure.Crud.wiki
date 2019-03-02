@@ -13,4 +13,3 @@
 * [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests)
   * [Validation](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation)
   * [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests)
-    * [Item Source](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-request-item-source)
