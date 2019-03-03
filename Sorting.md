@@ -27,7 +27,7 @@ Traditional sorting is configured with the `SortBy` builder method.  From there,
 Switch sorting is configured with the `AsSwitch<TSwitch>` builder method.  Switch sorting is very similar to traditional sorting, except that it does not allow for explicit predicates.  Instead, every sort "case" is set up to only be selected when the request's `TSwitch` value is equal to its case value; it behaves a lot like a C# `switch` statement:
 ```
 .SortWith(builder => builder
-    .AsSwitch(request => request.Sort)          // The string property 'request.Sort' will be used to select a case
+    .AsSwitch(request => request.Sort)            // The string property 'request.Sort' will be used to select a case
     .ForCase("Name")
         .SortBy(user => user.Name).Descending()   // Additional 'ThenBy' clauses could be added here
     .ForCase("IsDeleted")
@@ -79,7 +79,7 @@ public class GetAllUsersRequestProfile
 ```
 
 ### `ISorter` Instance
-`ISorter` is an interface that provides a blueprint for creating reusable sorters; it requires the implementation of only a single method:
+`ISorter` is an interface that provides a blueprint for creating reusable sorters; it requires implementing a single method:
 ```
 public interface ISorter<in TRequest, TEntity>
     where TEntity : class
@@ -90,7 +90,7 @@ public interface ISorter<in TRequest, TEntity>
 
 Instances of custom `ISorter`s can be set using the entity configuration builder's `SortWith` overload with the following signature:<br />
 &nbsp;&nbsp;&nbsp;&nbsp;`SortWith<TBaseRequest>(ISorter<TBaseRequest, TEntity> sorter)`<br />
-Note that variance is supported for the `TRequest` parameter.  That is, the `ISorter`'s `TRequest` parameter can be any _parent_ type of the profile's request type.
+Note that variance is supported for the `TBaseRequest` parameter.  That is, the `ISorter`'s `TRequest` parameter can be any _parent_ type of the profile's request type.
 
 This is the preferred method for adding reusable sorters that don't depend on Dependency Injection.
 
