@@ -85,7 +85,7 @@ Most of a profile's configuration lies within its entity configurations.  In a s
 * `CreateEntityWith` - Accepts a function that is capable of transforming a `TRequest` object into a `TEntity` object.  The default value is to use AutoMapper's `Mapper.Map` functionality.  See the [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) page for more information about how this function is used.
 * `UpdateEntityWith` - Accepts a function that is capable of transferring the data on a `TRequest` object onto an existing `TEntity` object.  The default value is to use AutoMapper's `Mapper.Map` functionality.  See the [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) page for more information about how this function is used.
 
-### Bulk Profiles Only
+#### Bulk Profiles Only
 * `WithRequestItems(Expression<Func<TRequest, IEnumerable<TItem>>>)` - Accepts an expression that will tell the request handler how to access the collection of items on the request.  See the [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) page for more information.
 * `AddItemHook` - See the [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks) page for overloads and details.
 * `UseRequestItemKey` - Sets the **key** property for a request item.  See the [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors) page for overloads and details.
