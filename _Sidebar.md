@@ -7,9 +7,7 @@
   * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
   * [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks)
   * [Request Options](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/request-options)
-  * Errors
-    * [Error Configuration](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-configuration)
-    * [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
+* [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
+* [Validation](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation)
 * [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests)
-  * [Validation](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/validation)
   * [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests)
