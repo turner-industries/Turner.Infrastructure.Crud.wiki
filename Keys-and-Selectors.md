@@ -1,4 +1,3 @@
-## Keys and Selectors
 At their core, **selectors** are basically just [filters](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering), but with a more specific intent: to find entities that are congruent to an input request.  Any request that will need to perform an action on a specific entity will need to have a selector configured.<br /> 
 
 For most requests, the desired entity will be the one that matches the request by some **key**.  For these requests, it is sufficient to configure the keys for the request and entity type; CRUD will build a selector from the keys automatically.  If more complicated selection is required, the user will need to configure a **selector**.
