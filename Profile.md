@@ -29,7 +29,7 @@ Because of these features, it's also possible to have profiles that overlap with
 
 ### `CrudBulkRequestProfile<TRequest, TItem>`
 
-Bulk request profiles behave the same way their non-bulk counterparts do, but they require an additional parameter, `TItem`.  Since bulk operations require a range of items to exist on the request, the profile will need to know the type of the items and how to access the collection.  The easiest way to configure the latter is through the profile's base constructor, which accepts an expression to access the collection from a request:
+Bulk request profiles behave the same way, but they require an additional parameter, `TItem`.  Since bulk operations require a range of items to exist on the request, the profile will need to know the type of the items and how to access the collection.  The easiest way to configure the latter is through the profile's base constructor, which accepts an expression to access the collection from a request:
 
 ```
 public class SomeBulkRequest : ...
