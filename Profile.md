@@ -49,15 +49,26 @@ In the rare circumstance that the request has multiple lists of items and the li
 
 ## Profile Options
 All profiles have the following inherited methods that, if desired, should be called in the profile's constructor:
-* `ConfigureOptions(Action<CrudRequestOptionsConfig>)` - Accepts an `Action` that will configure the given `CrudRequestOptionsConfig` object.  See the **Request Options Config** section below for details.
-* `ConfigureErrors(Action<CrudRequestErrorConfig>)` - Accepts an `Action` that will configure the given `CrudRequestErrorConfig` object.  See the [Error Configuration](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-configuration) and [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling) pages for more information.
+* `ConfigureOptions(Action<CrudRequestOptionsConfig>)` - Accepts an `Action` that will configure the given `CrudRequestOptionsConfig` object.  See the **Request Options Configuration** section below for details.
+* `ConfigureErrors(Action<CrudRequestErrorConfig>)` - Accepts an `Action` that will configure the given `CrudRequestErrorConfig` object.  See the **Request Error Configuration** section below for details.
 * `AddRequestHook` - See the [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks) page for overloads and details.
 * `AddResultHook` - See the [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks) page for overloads and details.
 * `ForEntity<TEntity>()` - Constructs and returns an entity configuration builder for per-entity configuration.  See the **Entity Configuration Builder** section below for details.
 
-### Request Options Config
+### Request Options Configuration
 Request options are general options that will configure, enable, or disable actions in the request handler.  The following options exist on the `CrudRequestOptionsConfig` object:
 * `UseProjection` - Enables, disables, or defaults the request handler's use of AutoMapper's projection feature.  The default value is `true`.
+
+### Request Error Configuration
+The `CrudRequestErrorConfig` object contains options concerning errors and error handling for a request.
+
+The following options exist:
+* `FailedToFindInGetIsError` - Enables, disables, or defaults whether failing to find an entity in **get** requests should be treated as an error.  The default value is `true`.
+* `FailedToFindInGetAllIsError` - Enables, disables, or defaults whether failing to find an entity in **get all** requests should be treated as an error.  The default value is `false`.
+* `FailedToFindInFindIsError` - Enables, disables, or defaults whether failing to find an entity in **find** requests should be treated as an error.  The default value is `true`.
+* `FailedToFindInUpdateIsError` - Enables, disables, or defaults whether failing to find an entity in **update** requests should be treated as an error.  The default value is `true`.
+* `FailedToFindInDeleteIsError` - Enables, disables, or defaults whether failing to find an entity in **delete** requests should be treated as an error.  The default value is `false`.
+* `ErrorHandlerFactory` - A factory function that will, when invoked, create the error handler that should be used for the request.  The default value is an internally-defined factory function.  See the [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling) page for more information.
 
 ### Request and Result Hooks
 See the [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks) page for more information about hooks.
@@ -67,7 +78,7 @@ Most of a profile's configuration lies within its entity configurations.  In a s
 
 #### Shared Methods (Both Profile Types)
 * `ConfigureOptions(Action<CrudRequestOptionsConfig>)` - Accepts an `Action` that will configure the given `CrudRequestOptionsConfig` object.  Any options configured here will override options set by the profile.  See the **Request Options Config** section above for additional details.
-* `UseErrorHandlerFactory(Func<ICrudErrorHandler>)` - Accepts a factory function that will, when invoked, create the error handler that should be used for the request.  See the [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling) page for more information.
+* `UseErrorHandlerFactory(Func<ICrudErrorHandler>)` - Accepts a factory function that will, when invoked, create the error handler that should be used for the request.  The factory configured here will override the profile's.  The default value is an internally-defined factory function.  See the [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling) page for more information.
 * `AddEntityHook` - See the [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks) page for overloads and details.
 * `UseEntityKey` - Sets the **key** property for the entity.  See the [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors) page for overloads and details.
 * `WithDefault(TEntity)` - If a request handler fails to find an entity, and this hasn't been configured to be an error, the handler will "find" the provided default instead.
