@@ -1,5 +1,5 @@
 * [Home](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki)
-* [CRUD Initializer](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/initialization)
+* [Initialization](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/initialization)
   * [Data Context Interface](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface)
 * [Profiles](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile)
   * [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors)
