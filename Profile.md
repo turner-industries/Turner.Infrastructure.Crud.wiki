@@ -44,7 +44,7 @@ public class SomeBulkRequestProfile
 }
 ```
 
-In the rare circumstance that the request has multiple lists of items and the list to use varies by the request's entity, the `WithRequestItems` method on an entity configuration builder can be used instead.
+In the rare circumstance that the request has multiple lists of items and the list to use varies by the request's entity, the `WithRequestItems` method on an [entity configuration builder](#bulk-profiles-only) can be used instead.
 
 ## Profile Options
 All profiles have the following inherited methods that, if desired, should be called in the profile's constructor:
