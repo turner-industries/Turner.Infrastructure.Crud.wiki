@@ -98,4 +98,4 @@ This is the preferred method for adding reusable sorters that don't depend on De
 In the rare circumstance that the sort configuration must depend on some dependency-injected object, the entity configuration builder's `SortWith` overload with the following signature can be used:<br />
 &nbsp;&nbsp;&nbsp;&nbsp;`SortWith<TSorter>()`<br />
 
-The `TSorter` parameter must be set to some type that implements the `ISorter` interface described in the previous section.  When a handler needs to perform a sort operation, an instance of `TSorter` will be resolved using the library's `Container`.
+The `TSorter` parameter must be set to some type that implements the `ISorter` interface described in the [previous section](#isorter-instance).  When a handler needs to perform a sort operation, an instance of `TSorter` will be resolved using the library's `Container`.
