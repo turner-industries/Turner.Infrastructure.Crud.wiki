@@ -3,7 +3,7 @@ Understanding what profiles are and how they work is important to using the Crud
 
 There are two types of profiles, `CrudRequestProfile<TRequest>` and `CrudBulkRequestProfile<TRequest, TItem>`, the latter for configuring requests which may act on multiple entities at a time (see [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) for details).  Similarly to how AutoMapper profiles work, Crud profiles work through inheritance.  To configure a request or family of requests, a profile class is written that inherits from the Crud profile class.
 
-For examples of profiles, see the [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) and [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) pages.
+For examples of writing profiles, see the [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) and [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) pages.
 
 ### CrudRequestProfile<TRequest>
 All request profiles for non-bulk requests will inherit from this type.  The `TRequest` parameter must be a type that directly or indirectly implements the `ICrudRequest` type.  All library-defined requests implement `ICrudRequest`.  Any configuration done in the profile will be applied to requests of type `TRequest` _or any derived type of `TRequest`_.  Additionally, there is no requirement for `TRequest` to be a concrete (or even closed-generic) type.
