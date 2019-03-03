@@ -69,9 +69,6 @@ The following options exist:
 * `FailedToFindInDeleteIsError` - Enables, disables, or defaults whether failing to find an entity in **delete** requests should be treated as an error.  The default value is `false`.
 * `ErrorHandlerFactory` - A factory function that will, when invoked, create the error handler that should be used for the request.  The default value is an internally-defined factory function.  See the [Error Handling](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling) page for more information.
 
-### Request and Result Hooks
-See the [Hooks](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/hooks) page for more information about hooks.
-
 ## Entity Configuration Builder
 Most of a profile's configuration lies within its entity configurations.  In a similar fashion to how profiles handle overlapping request configuration, entity configuration can be "inherited" as well.  This inheritance is not restricted to a single profile, either.  For example, suppose there is an entity type named `User` that implements the interface `IEntity`.  If two separate profiles are created _for overlapping requests_, where one of the profiles configures the `User` entity (using `ForEntity<User>()`) and the other configures `IEntity` (with `ForEntity<IEntity>()`), the `User` configuration will "inherit" its configuration from the `IEntity` configuration.  This behavior, again, should serve to reduce redundancy in profiles.  Lastly, although the method used to create the entity configuration builder is the same for bulk and non-bulk profiles, there are some slight differences between the builders.  The following methods are available on the builders:
 
