@@ -5,7 +5,7 @@ There are two types of profiles, `CrudRequestProfile<TRequest>` and `CrudBulkReq
 
 For examples of writing profiles, see the [Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) and [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) pages.
 
-### CrudRequestProfile<TRequest>
+### `CrudRequestProfile<TRequest>`
 All request profiles for non-bulk requests will inherit from this type.  The `TRequest` parameter must be a type that directly or indirectly implements the `ICrudRequest` type.  All library-defined requests implement `ICrudRequest`.  Any configuration done in the profile will be applied to requests of type `TRequest` _or any derived type of `TRequest`_.  Additionally, there is no requirement for `TRequest` to be a concrete (or even closed-generic) type.
 
 For example, a common interface amongst multiple requests could be defined and then used for `TRequest`; that profile would then be used whenever a profile is needed for any of the implementing requests:
@@ -28,7 +28,7 @@ public class OpenGenericProfile<TAnyReturnDto>
 
 Because of these features, it's also possible to have profiles that overlap with one another.  How these profiles interact is generally intuitive: a profile for `ChildRequestType` will overwrite the configuration options set in a profile for `ParentRequestType` for all-or-nothing options, such as updators, but will combine for additive options, such as hooks.  All of this should help to reduce the amount of redundant code that has to be written when using the library.
 
-### CrudBulkRequestProfile<TRequest, TItem>
+### `CrudBulkRequestProfile<TRequest, TItem>`
 
 Bulk request profiles behave the same way their non-bulk counterparts do, but they require an additional parameter, `TItem`.  Since bulk operations require a range of items to exist on the request, the profile will need to know the type of the items and how to access the collection.  The easiest way to configure the latter is through the profile's base constructor, which accepts an expression to access the collection from a request:
 
