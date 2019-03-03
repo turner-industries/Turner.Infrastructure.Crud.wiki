@@ -1,7 +1,7 @@
 Initialization of the CRUD library is performed via a simple fluent builder.
 
-An instance of `CrudInitializer` can be obtained by calling the `Crud.CreateInitializer` method:<br />
-&nbsp;&nbsp;&nbsp;&nbsp;`public static CrudInitializer CreateInitializer(Container container, [Assembly[] assemblies])`<br />
+An instance of `CrudInitializer` can be obtained by calling the static `Crud.CreateInitializer` method:<br />
+&nbsp;&nbsp;&nbsp;&nbsp;`CreateInitializer(Container, [Assembly[]])`<br />
   * `container` is the project's SimpleInjector `Container` on which CRUD will register all of its components.  This container must be the same container that was used to configure the Turner Mediator.
   * `assemblies` is an optional array of assemblies from which CRUD should search for profiles and other CRUD artifacts.  It is _not_ necessary to add the CRUD assembly itself.
 
