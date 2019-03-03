@@ -4,7 +4,7 @@ At their core, **selectors** are basically just [filters](https://github.com/tur
 For most requests, the desired entity will be the one that matches the request by some **key**.  For these requests, it is sufficient to configure the keys for the request and entity type; CRUD will build a selector from the keys automatically.  If more complicated selection is required, the user will need to configure a **selector**.
 
 ## Configuring Keys
-Keys are configured by using the `UseRequestKey`, `UseEntityKey`, or `UseKeys` [profile builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile) methods.  These methods are available from within any entity builder:
+Keys are configured by using the `UseRequestKey`/`UseRequestItemKey`, `UseEntityKey`, or `UseKeys` [profile builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile) methods.  These methods are available from within any entity configuration builder:
 
 ```
 public class GetUserByKeyRequestProfile 
