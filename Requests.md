@@ -1,7 +1,5 @@
-TODO: 
+(This page is under construction)
 
-- Example profiles
-- CreateEntityWith, UpdateEntityWith, CreateResultWith explanation
 
 * Get
 * Create
@@ -12,3 +10,7 @@ TODO:
 * PagedGetAll
 * PagedFind
 * PagedGet
+
+
+- Example profiles
+- CreateEntityWith, UpdateEntityWith, CreateResultWith explanation
