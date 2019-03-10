@@ -112,7 +112,7 @@ Instances of custom `IFilter`s can be set using the entity configuration builder
 &nbsp;&nbsp;&nbsp;&nbsp;`FilterWith<TBaseRequest, TBaseEntity>(IFilter<TBaseRequest, TBaseEntity> filter)`<br />
 Note that variance is supported for the `TBaseRequest` and `TBaseEntity` parameters.  That is, the `IFilter`'s `TRequest` parameter can be any _parent_ type of the profile's request type, and/or the `TEntity` parameter can be any _parent_ type of the profile's entity type.
 
-This is the preferred method for adding reusable filters that don't depend on Dependency Injection.
+> This is the preferred method for adding reusable filters that don't depend on Dependency Injection.
 
 ### `IFilter` Type Injection
 If the filter must depend on some other dependency-injected object, the entity configuration builder's `FilterWith` overload with the following signature can be used:<br />
