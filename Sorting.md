@@ -10,7 +10,9 @@ Although the `SortWith` methods are more complicated to use, they are also far m
 A **SortBuilder** can be created by using the `SortWith` overload with the following signature:<br />
 &nbsp;&nbsp;&nbsp;&nbsp;`SortWith(Action<SortBuilder<TRequest, TEntity>>)`
 
-This is the preferred method for one-off sorters.  The builder can aid with several different sorting schemes including traditional sorting (with directionality and predicates), "switch" sorting (defining several sort plans and deciding which to use based on request parameters), and "table" sorting (useful for sorting based on front-end preferences).
+> This is the preferred method for one-off sorters.  
+
+The builder can aid with several different sorting schemes including traditional sorting (with directionality and predicates), "switch" sorting (defining several sort plans and deciding which to use based on request parameters), and "table" sorting (useful for sorting based on front-end preferences).
 
 #### Traditional Sorting
 Traditional sorting is configured with the `SortBy` builder method.  From there, the sort can be expanded to include more complex options as necessary by following the fluid syntax.  An example of a complex traditional sort follows:
@@ -92,7 +94,7 @@ Instances of custom `ISorter`s can be set using the entity configuration builder
 &nbsp;&nbsp;&nbsp;&nbsp;`SortWith<TBaseRequest>(ISorter<TBaseRequest, TEntity> sorter)`<br />
 Note that variance is supported for the `TBaseRequest` parameter.  That is, the `ISorter`'s `TRequest` parameter can be any _parent_ type of the profile's request type.
 
-This is the preferred method for adding reusable sorters that don't depend on Dependency Injection.
+> This is the preferred method for adding reusable sorters that don't depend on Dependency Injection.
 
 ### `ISorter` Type Injection
 In the rare circumstance that the sort configuration must depend on some dependency-injected object, the entity configuration builder's `SortWith` overload with the following signature can be used:<br />
