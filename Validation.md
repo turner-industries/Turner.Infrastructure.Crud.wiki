@@ -29,12 +29,12 @@ public class MyRequest : ... { ... }
 ```
 
 ## Generic Request Validation
-The Crud library comes with [many generic/pre-made requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests).  As previously stated, it is up to the user to decide whether or not validation should be required for a request or not, which puts the generic requests in a peculiar situation of requiring validation when [`ValidateAllRequests`](#validateallrequestsbool) is `true` and not requiring validation when it is `false`.  To facillitate this, the following set of 'rules' exist for all of Crud's generic requests:
-* If `ValidateAllRequests` is `true` then validation **will be performed** on all generic requests
+The Crud library comes with [many generic/pre-made requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests).  As previously stated, it is up to the user to decide whether or not validation should be required for requests, which puts the generic requests in a peculiar situation of having to support both.  To facillitate this, the following set of rules are followed by all generic requests:
+* If `ValidateAllRequests` is `true` then validation **will be performed**
   * It is up to the user to ensure an `IRequestValidator` can be resolved for the request
   * If [FluentValidation has been enabled](#fluentvalidation), an `IValidator` needs to be created for the request instead
 * If `ValidateAllRequests` is `false` then validation will _only be performed_:
-  * If an `IRequestValidator` can be resolved for the request
+  * If an `IRequestValidator` can be resolved for the request, or
   * If [FluentValidation has been enabled](#fluentvalidation) and an `IValidator` can be resolved for the request
 
 ## FluentValidation
