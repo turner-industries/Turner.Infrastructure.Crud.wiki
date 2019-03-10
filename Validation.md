@@ -29,8 +29,18 @@ public class MyRequest : ... { ... }
 ```
 
 ## Generic Request Validation
-(Under Construction)
+The Crud library comes with [many generic/pre-made requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests).  As previously stated, it is up to the user to decide whether or not validation should be required for a request or not, which puts the generic requests in a peculiar situation of requiring validation when [`ValidateAllRequests`](#validateallrequestsbool) is `true` and not requiring validation when it is `false`.  To facillitate this, the following set of 'rules' exist for all of Crud's generic requests:
+* If `ValidateAllRequests` is `true` then validation **will be performed** on all generic requests
+  * It is up to the user to ensure an `IRequestValidator` can be resolved for the request
+  * If [FluentValidation has been enabled](#fluentvalidation), an `IValidator` needs to be created for the request instead
+* If `ValidateAllRequests` is `false` then validation will _only be performed_:
+  * If an `IRequestValidator` can be resolved for the request
+  * If [FluentValidation has been enabled](#fluentvalidation) and an `IValidator` can be resolved for the request
 
 ## FluentValidation
-(Under Construction)
-- `UseFluentValidation()`
+Although FluentValidation has been removed as a dependency in Crud, it is still supported through the Turner.Infrastructure.Crud.FluentValidation [add-on package](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki#supplemental-packages).
+
+When this package is used, it will register a special `IRequestValidator` that will be used by _all Crud requests_ by default.  When invoked, this validator will simply "forward" all validation attempts to the FluentValidation library by resolving and invoking an `IValidator` instance for the request.  However, it is important to take note of the following:
+* If `ValidateAllRequests` is `true` then the user will still need to ensure that an `IValidator` (or an `IRequestValidator`) can be resolved for every request
+* If an `IRequestValidator` is created for a request by the user, it will be used **instead** of the FluentValidation validator
+* The `[Validate]` [attribute](#validation-attributes) _cannot_ be used to modify the FluentValidation `IValidator` type that will be used for a request
