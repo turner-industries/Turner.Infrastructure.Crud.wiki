@@ -13,13 +13,15 @@
 - UseProjection (bypasses CreateResultWith)
 - Request hooks, entity hooks, result hooks
 
+### Default Values
+
 ### `CreateEntityWith`
 
 ### `UpdateEntityWith`
 
 ### `CreateResultWith`
 
-### Default Values
+- Example profiles
 
 ## Get Request
 * [Selection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors)
@@ -64,9 +66,17 @@
 * [FailedToFindInGetAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
 
 ## Paged Find Request
+* [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
+* [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
+* [Default Values](#default-values)
+* [`CreateResultWith`](#createresultwith) / [Projection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-options-configuration)
+* [FailedToFindInFindAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
 
 ## Paged Get Request
+* [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
+* [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
+* [Default Values](#default-values)
+* [`CreateResultWith`](#createresultwith) / [Projection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-options-configuration)
+* [FailedToFindInFindAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
 
-
-- Example profiles
 
