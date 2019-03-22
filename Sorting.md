@@ -15,7 +15,7 @@ A **SortBuilder** can be created by using the `SortWith` overload with the follo
 The builder can aid with several different sorting schemes including traditional sorting (with directionality and predicates), "switch" sorting (defining several sort plans and deciding which to use based on request parameters), and "table" sorting (useful for sorting based on front-end preferences).
 
 #### Traditional Sorting
-Traditional sorting is configured with the `SortBy` builder method.  From there, the sort can be expanded to include more complex options as necessary by following the fluid syntax.  An example of a complex traditional sort follows:
+Traditional sorting is configured with the `SortBy` builder method.  From there, the sort can be expanded to include more complex options as necessary by following the fluent syntax.  An example of a complex traditional sort follows:
 ```
 .SortWith(builder => builder
     .SortBy(user => user.IsDeleted).Ascending()   // 'Ascending' is optional here since it's the default
