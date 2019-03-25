@@ -74,7 +74,7 @@ A **Create** request is used to add (create) a single entity to the data store. 
   * `TIn` must be automappable to `TEntity`
   * `TEntity` must be automappable to `TOut`
 
-## Update Request
+# Update Request
 An **Update** request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  This handler will be invoked on all requests which implement either the `IUpdateRequest<TEntity>` or `IUpdateRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
@@ -168,6 +168,7 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 
 
 # Get All Request
+(Under Construction)
 * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
 * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
 * [Default Values](#default-values)
@@ -176,6 +177,7 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 
 
 # Paged Get All Request
+(Under Construction)
 * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
 * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
 * [Default Values](#default-values)
@@ -184,6 +186,7 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 
 
 # Paged Find Request
+(Under Construction)
 * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
 * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
 * [Default Values](#default-values)
@@ -192,6 +195,7 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 
 
 # Paged Get Request
+(Under Construction)
 * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
 * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
 * [Default Values](#default-values)
