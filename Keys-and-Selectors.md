@@ -2,7 +2,7 @@ At their core, **selectors** are basically just [filters](https://github.com/tur
 
 For most requests, the desired entity will be the one that matches the request by some **key**.  For these requests, it is sufficient to configure the keys for the request and entity type; Crud will build a selector from the keys automatically.  If more complicated selection is required, the user will need to configure a **selector**.
 
-## Configuring Keys
+# Configuring Keys
 Keys are configured by using the `UseRequestKey`/`UseRequestItemKey`, `UseEntityKey`, or `UseKeys` [profile builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile) methods.  These methods are available from within any [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder):
 
 ```
@@ -32,7 +32,7 @@ public class GetEntityByIdRequestProfile<TEntity>
 }
 ```
 
-## Configuring Selectors
+# Configuring Selectors
 Selectors are configured by using the `SelectWith` or `SelectUsing` [profile builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile) methods.  These methods are available from within any entity builder.
 
 Note that if no selector is configured for the request, one will be built implicitly from the configured keys.
