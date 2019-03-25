@@ -15,7 +15,7 @@ The following supplemental packages are also available:
 
 ### Quick Start
 1. Install the `Turner.Infrastructure.Crud.All` nuget package
-2. Create a Crud initializer with the project's `SimpleInjector` container and any assemblies containing Crud requests, validators, or other Crud artifacts.  At very least, an [interface to a data context](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface) must be initialized. Either `UseCommonInitializer()` from `Turner.Infrastructure.Crud.All` or `UseEntityFramework()` from `Turner.Infrastructure.EntityFrameworkCore` can be used to initialize a data context.
+2. Create a Crud initializer with the project's `SimpleInjector` container and any assemblies containing Crud requests, validators, or other Crud artifacts.  At very least, an [interface to a data context](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface) must be initialized. Either `UseCommonInitializer()` from `Turner.Infrastructure.Crud.All` or `UseEntityFramework()` from `Turner.Infrastructure.EntityFrameworkCore` can be used to initialize a data context interface.
 
 ```
 Crud.CreateInitializer(container, assemblies)
