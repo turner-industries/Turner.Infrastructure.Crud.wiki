@@ -1,4 +1,4 @@
-A **Create** request is used to add (create) a single entity to the data store.  This handler will be invoked on all requests that implement either the `ICreateRequest<TEntity>` or `ICreateRequest<TEntity, TOut>` interface.
+A create request is used to add (create) a single entity to the data store.  This handler will be invoked on all requests that implement either the `ICreateRequest<TEntity>` or `ICreateRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
