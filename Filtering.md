@@ -1,6 +1,6 @@
 A **filter** is a component that may be added to a request profile that can produce a subset of entities (filter) from the data context's entity set. Filters are both optional and additive; that is, multiple filters can be configured for a request.  Filters are configured in a profile's [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder) with the `FilterUsing` or `FilterWith` methods.
 
-## FilterUsing
+# FilterUsing
 All overloads of `FilterUsing` accept a single argument, which is either a function or an expression defining the filter.  Overloads with the following arguments exist:
 
 * `Expression<Func<TRequest, TEntity, bool>>`
@@ -24,7 +24,7 @@ All overloads of `FilterUsing` accept a single argument, which is either a funct
   * `TBaseRequest` may be any request type that is a parent type to `TRequest`
   * Ex: `(request, queryable) => queryable.Where(user => !user.IsDeleted)`
 
-## FilterWith
+# FilterWith
 There are 3 flavors of `FilterWith` overloads available: using a **Filter Builder**, passing an `IFilter` instance, and `IFilter` type injection.
 
 ### Filter Builder
