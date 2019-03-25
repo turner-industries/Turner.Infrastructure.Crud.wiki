@@ -1,6 +1,6 @@
 A **hook** is a component that may be added to a request profile in order to observe, modify, or enhance a request handler's function.  Hooks are both optional and additive; that is, multiple hooks of any type may be added to a request, and they will be called in hierarchical order.  Hooks, depending on the type, are configured either in the request profile directly or in an [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder) with the `AddRequestHook`, `AddResultHook`, `AddEntityHook`, and `AddItemHook` methods.
 
-## Request Hook
+# Request Hook
 Request hooks are among the first actions to be performed in request handlers.  They allow for a request to be modified before any entities are queried, created, or updated.  Request hooks may be registered as one-off functions, `IRequestHook` instances, or Container-resolved `IRequestHook` types.
 
 > The request argument may be safely mutated by the hook.
@@ -32,7 +32,7 @@ If the hook must depend on some other dependency-injected object, then the profi
 
 The `THook` parameter must be set to some type that implements the `IRequestHook` interface described in the [previous section](#irequesthook-instance).  When a handler runs its request hooks, an instance of `THook` will be resolved using the library's `Container`.
 
-## Result Hook
+# Result Hook
 Result hooks are among the last actions to be performed in request handlers.  They allow for the final result of the request to be modified/re-created before it is returned from the handler.  Result hooks may be registered as one-off functions, `IResultHook` instances, or Container-resolved `IResultHook` types.
 
 > Since the result type is not necessarily a reference type, 
@@ -69,7 +69,7 @@ If the hook must depend on some other dependency-injected object, then the profi
 The `THook` parameter must be set to some type that implements the `IResultHook` interface described in the [previous section](#iresulthook-instance).  When a handler runs its result hooks, an instance of `THook` will be resolved using the library's `Container`.
 
 
-## Entity Hook
+# Entity Hook
 Entity hooks are run after an entity has been queried, created, or updated by the request handler, but prior to persisting the changes to the [data context](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface).  They allow for an entity to be further modified before it gets added to or updated in the data store.  Entity hooks may be registered as one-off functions, `IEntityHook` instances, or Container-resolved `IEntityHook` types.
 
 > The entity argument may be safely mutated by the hook.
@@ -102,7 +102,7 @@ If the hook must depend on some other dependency-injected object, then the [Enti
 
 The `THook` parameter must be set to some type that implements the `IEntityHook` interface described in the [previous section](#ientityhook-instance).  When a handler runs its entity hooks, an instance of `THook` will be resolved using the library's `Container`.
 
-## Item Hook
+# Item Hook
 Item hooks are very similar to, and are run shortly after, [request hooks](#request-hook).  They may only be registered to [bulk requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests).  Since bulk requests act on multiple items—the request has a list of items—it may prove difficult to construct reusable hooks for preprocessing the request's items.  Item hooks allow for each item in a bulk request to be modified before any entities are queried, created, or updated.  Item hooks may be registered as one-off functions, `IItemHook` instances, or Container-resolved `IItemHook` types.
 
 > Since the item type is not necessarily a reference type, 
