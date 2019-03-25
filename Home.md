@@ -1,7 +1,6 @@
-## Introduction 
 Crud is a library that complements the Turner Mediator by providing default, configurable request handlers for commonly-used (CRUD) requests.
 
-## Dependencies
+# Dependencies
 Crud has the following dependencies:
 - [Turner.Infrastructure.Mediator (1.0.19)](https://www.nuget.org/packages/Turner.Infrastructure.Mediator/1.0.19)
 - [SimpleInjector (4.4.3)](https://www.nuget.org/packages/SimpleInjector/4.4.3)
@@ -12,7 +11,7 @@ The following supplemental packages are also available:
 - [Turner.Infrastructure.Crud.FluentValidation](https://www.nuget.org/packages/Turner.Infrastructure.Crud.FluentValidation/)
 - [Turner.Infrastructure.Crud.All](https://www.nuget.org/packages/Turner.Infrastructure.Crud.All/)
 
-## Library Configuration
+# Library Configuration
 
 ### Quick Start
 1. Install the `Turner.Infrastructure.Crud.All` nuget package
