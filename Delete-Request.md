@@ -1,4 +1,4 @@
-A **Delete** request will attempt to locate an entity in the data store and remove (delete) it.  This handler will be invoked on all requests that implement either the `IDeleteRequest<TEntity>` or `IDeleteRequest<TEntity, TOut>` interface.
+A delete request will attempt to locate an entity in the data store and remove (delete) it.  This handler will be invoked on all requests that implement either the `IDeleteRequest<TEntity>` or `IDeleteRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
