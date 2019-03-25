@@ -1,5 +1,5 @@
 # Crud Requests
-The primary goal of the Crud library is to provide automatically generated request handlers for commonly-used requests.  The library provides several request handlers for the user, including all of the CRUD requests: create, read, update, delete.  The following [(non-bulk)](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) request types available in the library are:
+The primary goal of the Crud library is to provide automatically generated request handlers for commonly-used requests.  The library provides several request handlers for the user, including the CRUD requests: create, read, update, delete.  The following [(non-bulk)](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) request types available in the library are:
 
 * [Get](#get-request) - Retrieve (Read) a single entity from the data store
 * [Create](#create-request) - Add a single entity to the data store
@@ -28,7 +28,7 @@ Whenever a request handler needs to construct a return object, this function wil
 
 
 # Get Request
-A **Get** request is used to retrieve (read) a single entity from the data store.  This handler will be invoked on all requests which implement the `IGetRequest<TEntity, TOut>` interface.  Get requests must return a result and do not mutate the data store.
+A **Get** request is used to retrieve (read) a single entity from the data store.  This handler will be invoked on all requests that implement the `IGetRequest<TEntity, TOut>` interface.  Get requests must return a result and do not mutate the data store.
 
 #### Request Hierarchy
 * `ICrudRequest`
@@ -55,7 +55,7 @@ A **Get** request is used to retrieve (read) a single entity from the data store
 
 
 # Create Request
-A **Create** request is used to add (create) a single entity to the data store.  This handler will be invoked on all requests which implement either the `ICreateRequest<TEntity>` or `ICreateRequest<TEntity, TOut>` interface.
+A **Create** request is used to add (create) a single entity to the data store.  This handler will be invoked on all requests that implement either the `ICreateRequest<TEntity>` or `ICreateRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
@@ -75,7 +75,7 @@ A **Create** request is used to add (create) a single entity to the data store. 
   * `TEntity` must be automappable to `TOut`
 
 # Update Request
-An **Update** request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  This handler will be invoked on all requests which implement either the `IUpdateRequest<TEntity>` or `IUpdateRequest<TEntity, TOut>` interface.
+An **Update** request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  This handler will be invoked on all requests that implement either the `IUpdateRequest<TEntity>` or `IUpdateRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
@@ -105,7 +105,7 @@ An **Update** request will attempt to retrieve an entity from the data store, re
 
 
 # Delete Request
-A **Delete** request will attempt to locate an entity in the data store and remove (delete) it.  This handler will be invoked on all requests which implement either the `IDeleteRequest<TEntity>` or `IDeleteRequest<TEntity, TOut>` interface.
+A **Delete** request will attempt to locate an entity in the data store and remove (delete) it.  This handler will be invoked on all requests that implement either the `IDeleteRequest<TEntity>` or `IDeleteRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
@@ -138,7 +138,7 @@ A **Delete** request will attempt to locate an entity in the data store and remo
 
 # Save Request
 A **Save** request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  If the entity is not found in the data store, it will be created instead. 
- This handler will be invoked on all requests which implement either the `ISaveRequest<TEntity>` or `ISaveRequest<TEntity, TOut>` interface.
+ This handler will be invoked on all requests that implement either the `ISaveRequest<TEntity>` or `ISaveRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
@@ -168,21 +168,75 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 
 
 # Get All Request
-(Under Construction)
+A **Get All** request will retrieve all entities of a single type from the data store.  This handler will be invoked on all requests that implement the `IGetAllRequest<TEntity, TOut>` interface.
+
+#### Request Hierarchy
+* `ICrudRequest`
+* `IGetAllRequest: ICrudRequest`
+* `IGetAllRequest<TEntity, TOut> : IGetAllRequest, IRequest<GetAllResult<TOut>>`
+
+#### `GetAllResult`
+This request handler will **not** return a `TOut` object, but rather a `GetAllResult<TOut>` object:
+
+```
+public class GetAllResult<TOut>
+{
+    public List<TOut> Items { get; }
+}
+```
+
+#### Profile Features
 * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
 * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
 * [Default Values](#default-values)
 * [`CreateResultWith`](#createresultwith) / [Projection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-options-configuration)
 * [FailedToFindInGetAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
+
+#### Generic Implementations
+* `GetAllRequest<TEntity, TOut>`
+  * `TEntity` must be automappable to `TOut`
 
 
 # Paged Get All Request
-(Under Construction)
+A **Paged Get All** request will retrieve a subset (page) of entities of a single type from the data store.  This handler will be invoked on all requests that implement the `IPagedGetAllRequest<TEntity, TOut>` interface.
+
+#### Request Hierarchy
+* `ICrudRequest`
+* `IPagedRequest : ICrudRequest`
+* `IPagedGetAllRequest: IPagedRequest, IGetAllRequest`
+* `IPagedGetAllRequest<TEntity, TOut> : IPagedGetAllRequest, IRequest<PagedGetAllResult<TOut>>`
+
+#### `IPagedRequest`
+public interface IPagedRequest : ICrudRequest
+{
+    int PageNumber { get; set; }
+    int PageSize { get; set; }
+}
+
+#### `PagedGetAllResult`
+This request handler will **not** return a `TOut` object, but rather a `PagedGetAllResult<TOut>` object:
+
+```
+public class PagedGetAllResult<TOut>
+{
+	public List<TOut> Items { get; }
+	public int PageNumber { get; }
+	public int PageSize { get; }
+	public int PageCount { get; }
+	public int TotalItemCount { get; }
+}
+```
+
+#### Profile Features
 * [Filtering](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/filtering)
 * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
 * [Default Values](#default-values)
 * [`CreateResultWith`](#createresultwith) / [Projection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-options-configuration)
 * [FailedToFindInGetAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
+
+#### Generic Implementations
+* `PagedGetAllRequest<TEntity, TOut>`
+  * `TEntity` must be automappable to `TOut`
 
 
 # Paged Find Request
@@ -193,6 +247,8 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 * [`CreateResultWith`](#createresultwith) / [Projection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-options-configuration)
 * [FailedToFindInFindAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
 
+> **This request should probably not be used until positional queries are supported!**
+
 
 # Paged Get Request
 (Under Construction)
@@ -201,4 +257,6 @@ A **Save** request will attempt to retrieve an entity from the data store, repla
 * [Default Values](#default-values)
 * [`CreateResultWith`](#createresultwith) / [Projection](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-options-configuration)
 * [FailedToFindInFindAllIsError](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/error-handling)
+
+> **This request should probably not be used until positional queries are supported!**
 
