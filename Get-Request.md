@@ -16,9 +16,11 @@ A **Get** request is used to retrieve (read) a single entity from the data store
 * `GetByIdRequest<TEntity, TOut>`
   * `TEntity` must contain a public property or field named "Id" of type `int`
   * `TEntity` must be automappable to `TOut`
+
 * `GetByGuidRequest<TEntity, TOut>`
   * `TEntity` must contain a public property or field named "Guid" of type `System.Guid`
   * `TEntity` must be automappable to `TOut`
+
 * `GetByNameRequest<TEntity, TOut>`
   * `TEntity` must contain a public property or field named "Name" of type `string`
   * `TEntity` must be automappable to `TOut`
