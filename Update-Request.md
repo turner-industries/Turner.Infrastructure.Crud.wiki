@@ -1,4 +1,4 @@
-An **Update** request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  This handler will be invoked on all requests that implement either the `IUpdateRequest<TEntity>` or `IUpdateRequest<TEntity, TOut>` interface.
+An update request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  This handler will be invoked on all requests that implement either the `IUpdateRequest<TEntity>` or `IUpdateRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
