@@ -1,4 +1,4 @@
-A **Get All** request will retrieve all entities of a single type from the data store.  This handler will be invoked on all requests that implement the `IGetAllRequest<TEntity, TOut>` interface.
+A get all request will retrieve all entities of a single type from the data store.  This handler will be invoked on all requests that implement the `IGetAllRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
 * `ICrudRequest`
