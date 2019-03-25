@@ -1,4 +1,4 @@
-A **Save** request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  If the entity is not found in the data store, it will be created instead. 
+A save request will attempt to retrieve an entity from the data store, replace some or all of its data, and then persist the updated entity back into the store.  If the entity is not found in the data store, it will be created instead. 
  This handler will be invoked on all requests that implement either the `ISaveRequest<TEntity>` or `ISaveRequest<TEntity, TOut>` interface.
 
 #### Request Hierarchy
