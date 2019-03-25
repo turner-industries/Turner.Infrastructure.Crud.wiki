@@ -1,4 +1,4 @@
-A **Get** request is used to retrieve (read) a single entity from the data store.  This handler will be invoked on all requests that implement the `IGetRequest<TEntity, TOut>` interface.  Get requests must return a result and do not mutate the data store.
+A get request is used to retrieve (read) a single entity from the data store.  This handler will be invoked on all requests that implement the `IGetRequest<TEntity, TOut>` interface.  Get requests must return a result and do not mutate the data store.
 
 #### Request Hierarchy
 * `ICrudRequest`
