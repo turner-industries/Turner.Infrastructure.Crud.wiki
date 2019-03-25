@@ -1,12 +1,12 @@
 The primary goal of the Crud library is to provide automatically generated request handlers for commonly-used requests.  The library provides several request handlers for the user, including the CRUD requests: create, read, update, delete.  The following [(non-bulk)](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) request types available in the library are:
 
-* [Get](#get-request) - Retrieve (Read) a single entity from the data store
-* [Create](#create-request) - Add a single entity to the data store
-* [Update](#update-request) - Replace data for a single entity in the data store
-* [Delete](#delete-request) - Remove a single entity from the data store
-* [Save](#save-request) - Creates an entity if it does not exist or updates it if it does
-* [GetAll](#get-all-request) - Retrieve (Read) all entities of the same type from the data store
-* [PagedGetAll](#paged-get-all-request) - Retrieve (Read) a subset of entities of the same type from the data store
+* [Get](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Get-Request) - Retrieve (Read) a single entity from the data store
+* [Create](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Create-Request) - Add a single entity to the data store
+* [Update](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Update-Request) - Replace data for a single entity in the data store
+* [Delete](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Delete-Request) - Remove a single entity from the data store
+* [Save](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Save-Request) - Creates an entity if it does not exist or updates it if it does
+* [GetAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Get-All-Request) - Retrieve (Read) all entities of the same type from the data store
+* [PagedGetAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Paged-Get-All-Request) - Retrieve (Read) a subset of entities of the same type from the data store
 
 ### Default Values
 Many requests are tasked with retrieving one or more entities from the data store.  When these requests fail to find the requested entity, they can either [return an error](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#request-error-configuration), or they can use a default value instead. 
