@@ -1,9 +1,9 @@
 A **sorter** is a component that may be added to a request profile that will cause the handler to order (sort) its results before returning. Sorters are optional.  There is no default sorter; the handler will simply skip sorting if no sorter is configured for it.  Sorters are configured in a profile's [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder) with the `SortUsing` or `SortWith` methods.
 
-## SortUsing
+# SortUsing
 The simpler of the two configuration methods is `SortUsing`.  All overloads of `SortUsing` accept a single argument, a `Func` that accepts a `TRequest` and an `IQueryable<TEntity>` and returns an `IOrderedQueryable<TEntity>`.  Put simply, these overloads take a function that will be called to sort the entities directly.  For example, the function `(request, users) => users.OrderBy(user => user.Name)` could be used for a request on a user entity.  Also note that variance is supported for the `TRequest` parameter.  That is, a non-lambda function that expects a _parent_ type of the request would also be accepted.
 
-## SortWith
+# SortWith
 Although the `SortWith` methods are more complicated to use, they are also far more powerful and flexible.  There are 3 flavors of `SortWith` overloads available: using a **Sort Builder**, passing an `ISorter` instance, and `ISorter` type injection.
 
 ### Sort Builder
