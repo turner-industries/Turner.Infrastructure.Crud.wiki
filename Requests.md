@@ -1,4 +1,4 @@
-The primary goal of the Crud library is to provide automatically generated request handlers for commonly-used requests.  The library provides several request handlers for the user, including the CRUD requests: create, read, update, delete.  The following [(non-bulk)](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) request types available in the library are:
+The primary goal of the Crud library is to provide automatically generated request handlers for commonly-used requests.  The library provides several request handlers for the user, including the CRUD requests: create, read, update, delete.  The following [(non-bulk)](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) request types are available in the library:
 
 * [Get](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Get-Request) - Retrieve (Read) a single entity from the data store
 * [Create](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Create-Request) - Add a single entity to the data store
