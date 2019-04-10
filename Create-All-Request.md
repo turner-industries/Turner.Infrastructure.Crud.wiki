@@ -26,7 +26,7 @@ public class CreateAllResult<TOut>
   * A `List<TIn>` is provided to the constructor 
   * `TIn` must be automappable to `TEntity`
 
-* `CreateRequest<TEntity, TIn, TOut>`
+* `CreateAllRequest<TEntity, TIn, TOut>`
   * A `List<TIn>` is provided to the constructor
   * `TIn` must be automappable to `TEntity`
   * `TEntity` must be automappable to `TOut`
