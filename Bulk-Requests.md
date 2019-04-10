@@ -1,8 +1,7 @@
 In addition to the [(simple requests)](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) that the Crud library offers, several bulk requests are also provided:
 
-* [CreateAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Create-All-Request) - Add one or more entities to the data store
-* [UpdateAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Update-All-Request) - Replace data for one or more entities in the data store
-* [DeleteAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Delete-All-Request) - Remove one or more entities from the data store
+* [CreateAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Create-All-Request) - Add (Create) one or more entities to the data store
+* [UpdateAll](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Update-All-Request) - Replace (Update) data for one or more entities in the data store
 * [Merge](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Merge-Request) - Create one or more entities if they do not exist or update them if they do
 * [Synchronize](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Synchronize-Request) - Delete existing entities that are not found in the request, and merge entities that are found in the request.
 
