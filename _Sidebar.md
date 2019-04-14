@@ -1,6 +1,6 @@
 * [Home](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki)
 * [Initialization](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/initialization)
-  * [Data Context Interface](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context-interface)
+* [Data Context](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context)
 * [Profiles](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile)
   * [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors)
   * [Sorting](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/sorting)
