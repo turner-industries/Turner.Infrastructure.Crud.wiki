@@ -1,8 +1,5 @@
 A core tenet of the Crud library is to provide customizability without imposing work on the user when the customization is not desired. One of the most important examples of this is with how the library interfaces with the data store. Because Entity Framework Core is the most likely ORM to be used alongside Crud, the data store abstraction has been designed around it. As such, many of the artifacts mentioned in this article should feel familiar to EF Core users.
 
-### Replacing the Data Context
-Replacing the library's data context is as simple as adding/replacing two SimpleInjector `Container` registrations: `IEntityContext` and `IDataAgent`.
-
 ### Entity Context and Entity Sets
 At the root of the data store abstraction system is the **entity context**. The entity context—which is a class that implements the `IEntityContext` interface—acts as the entry point into interacting with the data store. It does this by providing request handlers with queryable access to the data store's record sets, called **entity sets** in the Crud library, and a method to commit all changes to the data store if it supports transactional units of work. The pseudo-code below highlights the important aspects of these structures:
 
@@ -63,7 +60,10 @@ public interface IDataAgent
 }
 ```
 
-### Creating a Data Context
+### Replacing the Data Context
+Replacing the library's data context is as simple as adding/replacing two SimpleInjector `Container` registrations: `IEntityContext` and `IDataAgent`.
+
+### Creating a custom Data Context
 Below is an example data context. Note that this simple context is not at all production ready, but should serve to demonstrate the concepts described throughout this article. Also note that calls to async query extensions like `ToArrayAsync` would not normally succeed with a `List<T>` query provider. In order for the Crud request handlers to make use of these query extensions independently of the underlying query providers, mechanisms to automatically adapt these providers for async access have been provided. Overriding or replacing this behavior is possible if desired, but outside of the scope of this article.
 
 The custom data context is broken into 3 parts: the context itself, the entity set, and the data agent.  All 3 parts are provided here in full:
