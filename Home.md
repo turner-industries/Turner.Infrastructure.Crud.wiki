@@ -3,7 +3,7 @@ Crud is a library that complements the Turner Mediator by providing default, con
 # Dependencies
 Crud has the following dependencies:
 - [Turner.Infrastructure.Mediator (1.0.19)](https://www.nuget.org/packages/Turner.Infrastructure.Mediator/1.0.19)
-- [SimpleInjector (4.4.3)](https://www.nuget.org/packages/SimpleInjector/4.4.3)
+- [SimpleInjector (4.5.1)](https://www.nuget.org/packages/SimpleInjector/4.5.1)
 - [AutoMapper (8.0.0)](https://www.nuget.org/packages/AutoMapper/8.0.0)
 
 The following supplemental packages are also available:
