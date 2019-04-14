@@ -64,7 +64,7 @@ public interface IDataAgent
 Replacing the library's data context is as simple as adding/replacing two SimpleInjector `Container` registrations: `IEntityContext` and `IDataAgent`.
 
 ### Creating a custom Data Context
-Below is an example data context. Note that this simple context is not at all production ready, but should serve to demonstrate the concepts described throughout this article. Also note that calls to async query extensions like `ToArrayAsync` would not normally succeed with a `List<T>` query provider. In order for the Crud request handlers to make use of these query extensions independently of the underlying query providers, mechanisms to automatically adapt these providers for async access have been provided. Overriding or replacing this behavior is possible if desired, but outside of the scope of this article.
+Below is an example data context. Note that this simple context is not at all production ready, but should serve to demonstrate the concepts described throughout this article. Also note that in order for the Crud request handlers to make use of some of the async query extensions (such as `ToListAsync`) independently of the underlying query providers, mechanisms to automatically adapt query providers for async access are used by the library. Overriding or replacing this behavior is possible if desired, but is outside of the scope of this article.
 
 The custom data context is broken into 3 parts: the context itself, the entity set, and the data agent.  All 3 parts are provided here in full:
 
