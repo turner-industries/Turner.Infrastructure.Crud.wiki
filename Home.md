@@ -7,7 +7,7 @@ Crud has the following dependencies:
 - [AutoMapper (8.0.0)](https://www.nuget.org/packages/AutoMapper/8.0.0)
 
 The following supplemental packages are also available:
-- [Turner.Infrastructure.Crud.EntityFramework](https://www.nuget.org/packages/Turner.Infrastructure.Crud.EntityFrameworkCore/)
+- [Turner.Infrastructure.Crud.EntityFrameworkCore](https://www.nuget.org/packages/Turner.Infrastructure.Crud.EntityFrameworkCore/)
 - [Turner.Infrastructure.Crud.FluentValidation](https://www.nuget.org/packages/Turner.Infrastructure.Crud.FluentValidation/)
 - [Turner.Infrastructure.Crud.All](https://www.nuget.org/packages/Turner.Infrastructure.Crud.All/)
 
@@ -26,7 +26,7 @@ Crud.CreateInitializer(container, assemblies)
 > `UseCommonInitializer()` will configure an interface to an Entity Framework Core data context.
 
 ### Supplemental Packages
-#### Turner.Infrastructure.Crud.EntityFramework
+#### Turner.Infrastructure.Crud.EntityFrameworkCore
 Adds the `UseEntityFramework()` configuration method to [Crud initializers](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Initialization).<br />
 
 This method will configure an interface to an Entity Framework Core [data context](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/data-context).
