@@ -1,4 +1,4 @@
-A core tenet of the Crud library is to provide customizability without imposing work on the user when the customization is not desired. One of the most important examples of this is with how the library interfaces with the data store. Because Entity Framework Core is the most likely ORM to be used alongside Crud, the data store abstraction was designed around it. As such, many of the artifacts mentioned in this article should feel familiar to EF Core users.
+A core tenet of the Crud library is to provide customizability without imposing work on the user when the customization is not desired. One of the most important examples of this is with how the library interfaces with the data store. Because Entity Framework Core is the most likely ORM to be used alongside Crud, the data store abstraction has been designed around it. As such, many of the artifacts mentioned in this article should feel familiar to EF Core users.
 
 ### Replacing the Data Context
 Replacing the library's data context is as simple as adding/replacing two SimpleInjector `Container` registrations: `IEntityContext` and `IDataAgent`.
