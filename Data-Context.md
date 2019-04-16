@@ -61,7 +61,7 @@ public interface IDataAgent
 ```
 
 ### Replacing the Data Context
-Replacing the library's data context is as simple as adding/replacing two SimpleInjector `Container` registrations: `IEntityContext` and `IDataAgent`.
+Replacing the library's data context is as simple as adding/replacing a couple of SimpleInjector registrations: `IEntityContext` and `IDataAgent`.
 
 ### Creating a custom Data Context
 Below is an example data context. Note that this simple context is not really production ready, but should serve to demonstrate the concepts described throughout this article. Also note that in order for the Crud request handlers to make use of some of the async query extensions (such as `ToListAsync`) independently of the underlying query providers, mechanisms to automatically adapt query providers for async access are used by the library. Overriding or replacing this behavior is possible if desired, but is outside of the scope of this article.
@@ -123,7 +123,7 @@ public class InMemorySet<TEntity> : EntitySet<TEntity>, IInMemorySet
     }
 
     // Two things are needed to provide query access to the data:
-    //   1) A query provider (in this case, we just forward the List query provider
+    //   1) A query provider (in this case, we just forward the List query provider)
     //   2) An expression onto which the query can be built
     private static EntityQueryable<TEntity> CreateEntityQueryable(List<TEntity> items)
     {
