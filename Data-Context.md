@@ -113,8 +113,6 @@ public class InMemorySet<TEntity> : EntitySet<TEntity>, IInMemorySet
 {
     public List<TEntity> Items { get; }
 
-    public int Id { get; set; } = 1;
-    
     // The set does not store the data itself, it only provides query access to the data
     public InMemorySet(InMemoryContext context, List<TEntity> items, InMemoryDataAgent dataAgent)
         : base(CreateEntityQueryable(items), dataAgent)
@@ -142,12 +140,7 @@ public class InMemoryDataAgent : IDataAgent
         CancellationToken token = default(CancellationToken))
         where TEntity : class
     {
-        var set = entitySet as InMemorySet<TEntity>;
-
-        if (entity is IEntity entityWithId)
-            entityWithId.Id = set.Id++;
-
-        set.Items.Add(entity);
+        ((InMemorySet<TEntity>)entitySet).Items.Add(entity);
 
         return Task.FromResult(entity);
     }
@@ -163,9 +156,7 @@ public class InMemoryDataAgent : IDataAgent
         CancellationToken token = default(CancellationToken))
         where TEntity : class
     {
-        var set = entitySet as InMemorySet<TEntity>;
-
-        set.Items.Remove(entity);
+        ((InMemorySet<TEntity>)entitySet).Items.Remove(entity);
 
         return Task.FromResult(entity);
     }
@@ -175,16 +166,8 @@ public class InMemoryDataAgent : IDataAgent
         CancellationToken token = default(CancellationToken))
         where TEntity : class
     {
-        var set = entitySet as InMemorySet<TEntity>;
         var result = entities.ToArray();
-
-        foreach (var entity in result)
-        {
-            if (entity is IEntity entityWithId)
-                entityWithId.Id = set.Id++;
-
-            set.Items.Add(entity);
-        }
+        ((InMemorySet<TEntity>)entitySet).AddRange(result);
 
         return Task.FromResult(result);
     }
