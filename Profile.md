@@ -1,4 +1,4 @@
-Understanding what profiles are and how they work is important to using the Crud library.  Crud aims to provide default request handlers for common operations, but it must do so without assuming the client's architecture.  In order to satisfy these requirements, every request needs to let the handler know how to perform its work.  The structure that is used to provide these configurations is the **request profile**.  Obviously, having to write a profile for every request is both cumbersome and error prone, so profiles have been designed to act on entire families of requests and entities if desired.
+Understanding what profiles are and how they work is important to using the Crud library.  Crud aims to provide default request handlers for common operations, but it must do so without assuming the client's architecture.  In order to satisfy these requirements, every request needs to let the handler know how to perform its work.  The structure that is used to provide these configurations is the **request profile**.  Obviously, having to write a profile for every request is both cumbersome and error prone, so profiles have been designed to [act on entire families of requests and entities](#global-profiles) if desired.
 
 There are two types of profiles, `CrudRequestProfile<TRequest>` and `CrudBulkRequestProfile<TRequest, TItem>`, the latter for configuring requests which may act on multiple entities at a time (see [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) for details).  Similarly to how AutoMapper profiles work, Crud profiles work through inheritance.  To configure a request or family of requests, a profile class should be written that inherits from the Crud profile class.  Inherited configuration methods should then be called within the class's constructor.
 
@@ -94,3 +94,64 @@ Most of a profile's configuration lies within its entity configurations.  In a s
 * `UseRequestItemKey` - Sets the **key** property for a request item.  See the [Keys and Selectors](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors) page for overloads and details.
 * `CreateEntityWith` - Accepts a function that is capable of transforming a `TItem` object into a `TEntity` object.  The default value is to use AutoMapper's `Mapper.Map` functionality.  See the [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) page for more information about how this function is used.
 * `UpdateEntityWith` - Accepts a function that is capable of transferring the data on a `TItem` object onto an existing `TEntity` object.  The default value is to use AutoMapper's `Mapper.Map` functionality.  See the [Bulk Requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/bulk-requests) page for more information about how this function is used.
+
+# "Global" Profiles
+Writing a profile for every request, especially when setting the same options over and over again, is tedious, unmaintainable, and error prone.  Because of this, the Crud library has been designed to take advantage of hierarchies in entities and requests by allowing the user to write profiles for a base class or interface that are automatically inherited for their children/implementors.
+
+### Entity Inheritance
+For example, let's say that you have created a couple of common interfaces for your entities which dictate that all implementors must have an `int Id` or `string Id` property on them:
+
+```
+public interface IIntEntity
+{
+    int Id { get; set; }
+}
+
+public interface IStringEntity
+{
+    string Id { get; set; }
+}  
+```
+
+Additionally, you have created the following request, cleverly acting as generic [get requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Get-Request):
+
+```
+public class CleverGetRequest<TEntity, TId, TOut> : IGetRequest<TEntity, TOut>
+    where TEntity : class
+{
+    public TId Id { get; set; }
+}
+```
+
+You could then write the following profile to make every instantiation of your `CleverGetRequest` [select entities](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors) by the correct `Id` property:
+
+```
+public class CleverGetProfile<TId, TEntity, TOut> 
+	: CrudRequestProfile<CleverGetRequest<TEntity, TId, TOut>>
+	where TEntity : class
+{
+    public CleverGetProfile()
+    {
+        ConfigureErrors(config => config.FailedToFindInGetIsError = false);
+
+        ForEntity<IIntEntity>()
+            .UseKeys(request => request.Id, entity => entity.Id);
+
+        ForEntity<IStringEntity>()
+            .UseKeys(request => request.Id, entity => entity.Id)
+            .AddEntityHook((request, entity) => entity.Id = entity.Id.ToUpper());
+    }
+}
+```
+
+#### Note the following:
+  - The profile is an open generic type, but since all of its arguments _could_ be supplied by the request (if fully instantiated), Crud will successfully bind the profile to the request type.  It also does not matter that the arguments are specified in differing orders between the request and the profile; Crud will still bind them appropriately.
+  - If the request is run on an entity type that implements `IStringEntity`, it will also run an entity hook that will capitalize its characters for, what I am positive, is a very clever reason.
+  - If the request is run on an entity type that implements `IIntEntity`, however, no entity hook will run (assuming no other profile has added any).
+  - If the request is run on an entity type that implements neither of these, only the `ConfigureErrors` option will have been set, and the request will likely fail since no keys or selectors are defined.
+  - You could now run a `CleverGetRequest<Foo, FooDto>`, `CleverGetRequest<Bar, BarDto>`, or any other instantiation, and it will share this profile implicitly.
+
+### Request Inheritance
+Profile inheritance does not work only on entities; it works on requests as well.  For example, creating a profile on `ICrudRequest` will affect every request in the library.  Subclasses of requests, such as `IGetRequest` and `IBulkRequest`, may also be used.
+
+Visit the [request page](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/requests) for any Crud request type to see its full hierarchy.
