@@ -7,7 +7,7 @@ A paged get all request will retrieve a subset (page) of entities of a single ty
 * `IPagedGetAllRequest<TEntity, TOut> : IPagedGetAllRequest, IRequest<PagedGetAllResult<TOut>>`
 
 #### `IPagedRequest`
-```
+``` cs
 public interface IPagedRequest : ICrudRequest
 {
     int PageNumber { get; set; }
@@ -18,7 +18,7 @@ public interface IPagedRequest : ICrudRequest
 #### `PagedGetAllResult`
 This request handler will **not** return a `TOut` object, but rather a `PagedGetAllResult<TOut>` object:
 
-```
+``` cs
 public class PagedGetAllResult<TOut>
 {
 	public List<TOut> Items { get; }
