@@ -10,10 +10,10 @@ A synchronize request will delete existing data store entities that pass its fil
 #### `SynchronizeResult`
 This request handler will **not** return a `TOut` object, but rather an `SynchronizeResult<TOut>` object:
 
-```
-public class SynchronizeResult<TOut>
+``` C#
+public class SynchronizeResult<TOut> : IResultCollection<TOut>
 {
-    public List<TOut> Items { get; }
+    public List<TOut> Items { get; set; }
 }
 ```
 
