@@ -5,7 +5,7 @@ For most requests, the desired entity will be the one that matches the request b
 # Configuring Keys
 Keys are configured by using the `UseRequestKey`/`UseRequestItemKey`, `UseEntityKey`, or `UseKeys` [profile builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile) methods.  These methods are available from within any [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder):
 
-```
+``` C#
 public class GetUserByKeyRequestProfile 
     : CrudRequestProfile<GetUserByKeyRequest>
 {
@@ -19,7 +19,7 @@ public class GetUserByKeyRequestProfile
 
 There are also overloads available which accept the key properties by name, but they should be reserved for instances where the key property cannot be accessed directly since they are not type safe:
 
-```
+``` C#
 public class GetEntityByIdRequestProfile<TEntity> 
     : CrudRequestProfile<GetEntityByIdRequest<TEntity>>
 {
@@ -43,14 +43,14 @@ The `SelectUsing` methods are simply convenience methods that bypass having to u
 ### SelectWith
 The `SelectWith` method accepts a function which uses a provided builder to return a selector.  This builder provides several options for building the selector, but there are basically only two types, **single** and **collection**.  A **single** selector is capable of finding a single entity that the request handler will act upon.  **Collection** selectors are able to locate several entities, constrained to a collection on the request.  These selector types are used for bulk requests.  Examples of configuring selectors are below.
 
-```
+``` C#
 .SelectUsing((request, entity) => request.Id == entity.Id)
 ```
-```
+``` C#
 .SelectWith(builder => builder.Single(
     (request, entity) => string.Equals(request.Name, entity.Name, StringComparison.InvariantCultureIgnoreCase)))
 ```
-```
+``` C#
 .SelectWith(builder => builder.Collection(
     request => request.Items,
     item => item.Id,
