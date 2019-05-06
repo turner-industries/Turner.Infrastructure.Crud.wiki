@@ -16,7 +16,7 @@ The builder can aid with several different sorting schemes including traditional
 
 #### Traditional Sorting
 Traditional sorting is configured with the `SortBy` builder method.  From there, the sort can be expanded to include more complex options as necessary by following the fluent syntax.  An example of a complex traditional sort follows:
-```
+``` C#
 .SortWith(builder => builder
     .SortBy(user => user.IsDeleted).Ascending()   // 'Ascending' is optional here since it's the default
         .ThenBy(user => user.Name).Descending()   // Additional 'ThenBy' clauses could be added here
@@ -27,7 +27,7 @@ Traditional sorting is configured with the `SortBy` builder method.  From there,
 
 #### Switch Sorting
 Switch sorting is configured with the `AsSwitch<TSwitch>` builder method.  Switch sorting is very similar to traditional sorting, except that it does not allow for explicit predicates.  Instead, every sort "case" is set up to only be selected when the request's `TSwitch` value is equal to its case value; it behaves a lot like a C# `switch` statement:
-```
+``` C#
 .SortWith(builder => builder
     .AsSwitch(request => request.Sort)            // The string property 'request.Sort' will be used to select a case
     .ForCase("Name")
@@ -52,7 +52,7 @@ Columns are properties on the _entity_ by which the results can be sorted.  They
 If `TControl` is `string` or `int`, then the `OnAnyProperty` builder method can be used to configure the columns.  For `string` controls, this method will configure all public properties on the entity as columns with the property's name as the `TControl` value.  For `int` controls, this method will use the property's index as the `TControl` value instead.
 
 ##### Example
-```
+``` C#
 public class GetAllUsers : IGetAllRequest<User, UserDto>
 {
     public string PrimarySort { get; set; }
@@ -82,7 +82,7 @@ public class GetAllUsersRequestProfile
 
 ### `ISorter` Instance
 `ISorter` is an interface that provides a blueprint for creating reusable sorters; it requires implementing a single method:
-```
+``` C#
 public interface ISorter<in TRequest, TEntity>
     where TEntity : class
 {
