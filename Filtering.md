@@ -4,8 +4,7 @@ A **filter** is a component that may be added to a request profile that can prod
 The `FilterOn` overloads are the most restrictive, but are arguably the simplest to use.
 
 The following overloads exist:
-
-#### `FilterOn(Expression<Func<TRequest, TRequestProp>>, Expression<Func<TEntity, TEntityProp>>)`
+#### FilterOn(Expression<Func<TRequest, TRequestProp>>, Expression<Func<TEntity, TEntityProp>>)
   * Creates a filter function that will compare the request's `TRequestProp` value with each entity's `TEntityProp` value, but only when the request's `TRequestProp` is not equal to `default(TRequestProp)`
 ``` C#
 // For 'Request: bool? DeletedFilter' and 'User: bool IsDeleted'
@@ -21,7 +20,7 @@ FilterWith((request, users) =>
 })
 ```
 ----
-#### `FilterOn(Expression<Func<TRequest, IEnumerable<TKey>>>, Expression<Func<TEntity, TKey>>))`
+#### FilterOn(Expression<Func<TRequest, IEnumerable<TKey>>>, Expression<Func<TEntity, TKey>>))
   * Creates a filter function that will check whether each entity's `TEntityProp` value is contained within the request's `IEnumerable<TKey>`
 ``` C#
 // For 'Request: List<int> ItemIds' and 'User: int Id'
@@ -32,7 +31,7 @@ FilterWith((request, users) =>
     users.Where(user => request.ItemIds.Contains(user.Id))
 ```
 ----
-#### `FilterOn(Func<TRequest, bool>, Expression<Func<TRequest, IEnumerable<TKey>>>, Expression<Func<TEntity, TKey>>))`
+#### FilterOn(Func<TRequest, bool>, Expression<Func<TRequest, IEnumerable<TKey>>>, Expression<Func<TEntity, TKey>>))
   * Creates a filter function that will check whether each entity's `TEntityProp` value is contained within the request's `IEnumerable<TKey>`
   * The filter will only be applied when the predicate is satisfied by the request
 ``` C#
@@ -51,7 +50,7 @@ FilterWith((request, users) =>
 })
 ```
 ----
-#### `FilterOn(Expression<Func<TRequest, IEnumerable<TIn>>>, Expression<Func<TIn, TKey>>, Expression<Func<TEntity, TKey>>)`
+#### FilterOn(Expression<Func<TRequest, IEnumerable<TIn>>>, Expression<Func<TIn, TKey>>, Expression<Func<TEntity, TKey>>)
   * Creates a filter function that will project the `TKey` value out of every object in the request's `IEnumerable<TIn>`, and then check whether each entity's `TKey` value is contained within it
 ``` C#
 // For 'Request: List<UserDto> Users', 'UserDto: int Id', and 'User: int Id'
@@ -62,7 +61,7 @@ FilterWith((request, users) =>
     users.Where(user => request.Users.Select(dto => dto.Id).Contains(user.Id))
 ```
 ----
-#### `FilterOn(Func<TRequest, bool>, Expression<Func<TRequest, IEnumerable<TIn>>>, Expression<Func<TIn, TKey>>, Expression<Func<TEntity, TKey>>)`
+#### FilterOn(Func<TRequest, bool>, Expression<Func<TRequest, IEnumerable<TIn>>>, Expression<Func<TIn, TKey>>, Expression<Func<TEntity, TKey>>)
   * Creates a filter function that will project the `TKey` value out of every object in the request's `IEnumerable<TIn>`, and then check whether each entity's `TKey` value is contained within it
   * The filter will only be applied when the predicate is satisfied by the request
 ``` C#
@@ -80,13 +79,14 @@ FilterWith((request, users) =>
     return users;
 })
 ```
+----
 
 # FilterUsing
 The `FilterUsing` overloads can be used when the resultant filter should be a simple [`Where` clause](https://docs.microsoft.com/en-us/dotnet/api/system.linq.queryable.where?view=netframework-4.8).
 
 The following overloads exist:
 
-#### `FilterUsing(Func<TRequest, Expression<Func<TEntity, bool>>>)`
+#### FilterUsing(Func<TRequest, Expression<Func<TEntity, bool>>>)
   * A filter function that can vary the entity condition by evaluating the request first
 
 ``` C#
@@ -95,7 +95,7 @@ FilterUsing(request => request.HideDeleted
     : (user => true)))
 ```
 ----
-#### `FilterUsing(Func<TRequest, bool>, Func<TRequest, Expression<Func<TEntity, bool>>>)`
+#### FilterUsing(Func<TRequest, bool>, Func<TRequest, Expression<Func<TEntity, bool>>>)
   * A filter function that can vary the entity condition by evaluating the request first
   * The filter will only be applied when the predicate is satisfied by the request
 ``` C#
@@ -106,13 +106,13 @@ FilterUsing(
         : user => user.Gender == Gender.Female)
 ```
 ----
-#### `FilterUsing(Expression<Func<TRequest, TEntity, bool>>)`
+#### FilterUsing(Expression<Func<TRequest, TEntity, bool>>)
   * An expression that evaluates a request object and an entity and returns whether or not to _include_ the entity
 ``` C#
 FilterUsing((request, user) => user.Name.Contains(request.NameSearch))
 ```
 ----
-#### `FilterUsing(Func<TRequest, bool>, Expression<Func<TRequest, TEntity, bool>>)`
+#### FilterUsing(Func<TRequest, bool>, Expression<Func<TRequest, TEntity, bool>>)
   * An expression that evaluates a request object and an entity and returns whether or not to _include_ the entity
   * The filter will only be applied when the predicate is satisfied by the request
 ``` C#
@@ -121,18 +121,19 @@ FilterUsing(
     (request, user) => user.Name.Contains(request.NameSearch))
 ```
 ----
-#### `FilterUsing(Expression<Func<TEntity, bool>>)`
+#### FilterUsing(Expression<Func<TEntity, bool>>)
   * A filter expression that isn't dependent on the request object
 ``` C#
 FilterUsing(user => !user.IsDeleted)
 ```
 ----
-#### `FilterUsing(Func<TRequest, bool>, Expression<Func<TEntity, bool>>)`
+#### FilterUsing(Func<TRequest, bool>, Expression<Func<TEntity, bool>>)
   * A filter expression that isn't dependent on the request object
   * The filter will only be applied when the predicate is satisfied by the request
 ``` C#
 FilterUsing(request => request.ExcludeDeleted, user => !user.IsDeleted)
 ```
+----
 
 # FilterWith
 The `FilterWith` overloads are the least restrictive, but require the greatest code investment from the user.  There are 3 "flavors" of overloads available: 
