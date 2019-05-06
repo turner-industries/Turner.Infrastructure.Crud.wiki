@@ -10,7 +10,7 @@ A create all request is used to add (create) one or more entities to the data st
 #### `CreateAllResult`
 This request handler will **not** return a `TOut` object, but rather a `CreateAllResult<TOut>` object:
 
-```
+``` C#
 public class CreateAllResult<TOut>
 {
     public List<TOut> Items { get; }
