@@ -3,7 +3,7 @@ A core tenet of the Crud library is to provide customizability without imposing 
 ### Entity Context and Entity Sets
 At the root of the data store abstraction system is the **entity context**. The entity context—which is a class that implements the `IEntityContext` interface—acts as the entry point into interacting with the data store. It does this by providing request handlers with queryable access to the data store's record sets, called **entity sets** in the Crud library, and a method to commit all changes to the data store if it supports transactional units of work. The pseudo-code below highlights the important aspects of these structures:
 
-```
+``` C#
 interface IEntityContext
 {
     EntitySet<TEntity> Set<TEntity>();
@@ -37,7 +37,7 @@ The methods in `IEntityContext` should look familiar to anyone that has used an 
 ### Data Agent
 As alluded to above, the data agent is the true worker behind the mutation of the data store's records. This abstraction allows the user to easily customize how this work is to be performed. The `IDataAgent` interface is provided below:
 
-```
+``` C#
 public interface IDataAgent
 {
     Task<TEntity> CreateAsync<TEntity>(EntitySet<TEntity> entitySet, TEntity entity, CancellationToken token)
@@ -68,7 +68,7 @@ Below is an example data context. Note that this simple context is not really pr
 
 The custom data context is broken into 3 parts: the context itself, the entity set, and the data agent.  All 3 parts are provided here in full:
 
-```
+``` C#
 public class InMemoryContext : IEntityContext
 {
     // This dictionary is the entirety of our data store.
@@ -103,7 +103,7 @@ public class InMemoryContext : IEntityContext
 }
 ```
 
-```
+``` C#
 public interface IInMemorySet
 {
 }
@@ -131,7 +131,7 @@ public class InMemorySet<TEntity> : EntitySet<TEntity>, IInMemorySet
 }
 ```
 
-```
+``` C#
 // The methods in this class should all be pretty self-explanatory
 public class InMemoryDataAgent : IDataAgent
 {
