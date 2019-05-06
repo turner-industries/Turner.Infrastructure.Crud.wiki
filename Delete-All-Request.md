@@ -8,10 +8,10 @@ A delete all request will remove (delete) all entities in the data store that pa
 
 #### `DeleteAllResult`
 This request handler will *not* return a `TOut` object, but rather a `DeleteAllResult<TOut>` object:
-```
-public class DeleteAllResult<TOut>
+``` C#
+public class DeleteAllResult<TOut> : IResultCollection<TOut>
 {
-    public List<TOut> Items { get; }
+    public List<TOut> Items { get; set; }
 }
 ```
 
