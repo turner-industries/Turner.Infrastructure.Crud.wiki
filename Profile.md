@@ -8,7 +8,7 @@ For examples of writing profiles, see the [Requests](https://github.com/turner-i
 All request profiles for non-bulk requests will inherit from this type.  The `TRequest` parameter must be a type that directly or indirectly implements the `ICrudRequest` type.  All library-defined requests implement `ICrudRequest`.  Any configuration done in the profile will be applied to requests of type `TRequest` _or any derived type of `TRequest`_.  Additionally, there is no requirement for `TRequest` to be a concrete (or even closed-generic) type.
 
 For example, a common interface amongst multiple requests could be defined and then used for `TRequest`; that profile would then be used whenever a profile is needed for any requests that implement the interface:
-```
+``` C#
 public interface IHasId { public int Id { get; set; } }
 public class FooRequest : ..., IHasId { ... }
 public class BarRequest : ..., IHasId { ... }
@@ -18,7 +18,7 @@ public class IHasIdProfile : CrudRequestProfile<IHasId> { ... }
 ```
 
 Likewise, a profile can be an open-generic type so long as its `TRequest` type accepts **all** of the profile's parameters.  The order of the parameters need not match the order of `TRequest`'s parameters, and the profile _may_ have  a lower number of parameters than the `TRequest` type:
-```
+``` C#
 // Whenever a GetRequest is made on the User entity, regardless of what the return dto is, the handler will use this profile.
 public class OpenGenericProfile<TAnyReturnDto> 
     : CrudRequestProfile<GetRequest<User, TAnyReturnDto>>
@@ -31,7 +31,7 @@ Because of these features, it's also possible to have profiles that overlap with
 
 Bulk request profiles behave the same way, but they require an additional parameter, `TItem`.  Since bulk operations require a range of items to exist on the request, the profile will need to know the type of the items and how to access the collection.  The easiest way to configure the latter is through the profile's base constructor, which accepts an expression to access the collection from a request:
 
-```
+``` C#
 public class SomeBulkRequest : ...
 {
     public List<SomeDto> Items { get; set; }
@@ -101,7 +101,7 @@ Writing a profile for every request, especially when setting the same options ov
 ### Entity Inheritance
 For example, let's say that you have created a couple of common interfaces for your entities which dictate that all implementors must have an `int Id` or `string Id` property on them:
 
-```
+``` C#
 public interface IIntEntity
 {
     int Id { get; set; }
@@ -115,7 +115,7 @@ public interface IStringEntity
 
 Additionally, you have created the following request, cleverly acting as generic [get requests](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/Get-Request):
 
-```
+``` C#
 public class CleverGetRequest<TEntity, TId, TOut> : IGetRequest<TEntity, TOut>
     where TEntity : class
 {
@@ -125,7 +125,7 @@ public class CleverGetRequest<TEntity, TId, TOut> : IGetRequest<TEntity, TOut>
 
 You could then write the following profile to make every instantiation of your `CleverGetRequest` [select entities](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/keys-and-selectors) by the correct `Id` property:
 
-```
+``` C#
 public class CleverGetProfile<TId, TEntity, TOut> 
 	: CrudRequestProfile<CleverGetRequest<TEntity, TId, TOut>>
 	where TEntity : class
