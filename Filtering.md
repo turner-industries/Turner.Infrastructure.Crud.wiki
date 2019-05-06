@@ -1,4 +1,4 @@
-A **filter** is a component that may be added to a request profile that can produce a subset of entities (filter) from the data context's entity set. Filters are both optional and additive; that is, multiple filters can be configured for a request.  Filters are configured in a profile's [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder) with the `FilterOn`, `FilterUsing` or `FilterWith` methods.
+A **filter** is a component that may be added to a request profile that can produce a subset of entities (filter) from the data context's entity set. Filters are both optional and additive; that is, multiple filters can be configured for a request.  Filters are configured in a profile's [Entity Configuration Builder](https://github.com/turner-industries/Turner.Infrastructure.Crud/wiki/profile#entity-configuration-builder) with the [`FilterOn`](#FilterOn), [`FilterUsing`](#FilterUsing) or [`FilterWith`](#FilterWith) methods.
 
 # FilterOn
 The `FilterOn` overloads are the most restrictive, but are arguably the simplest to use.
