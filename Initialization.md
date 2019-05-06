@@ -14,7 +14,7 @@ The following methods can be called on a builder instance:
 
 Here's an example of a configuration that will initialize Crud using common options (it assumes that the Turner.Infrastructure.Crud.All library is being used):
 
-```
+``` C#
 Crud.CreateInitializer(container)
     .UseCommonInitialization()
     .WithAssemblies(typeof(MyProjectAssembly).Assembly)
