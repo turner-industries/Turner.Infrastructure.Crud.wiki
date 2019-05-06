@@ -10,10 +10,10 @@ An update all request will attempt to retrieve one or more entities from the dat
 #### `UpdateAllResult`
 This request handler will **not** return a `TOut` object, but rather an `UpdateAllResult<TOut>` object:
 
-```
-public class UpdateAllResult<TOut>
+``` C#
+public class UpdateAllResult<TOut> : IResultCollection<TOut>
 {
-    public List<TOut> Items { get; }
+    public List<TOut> Items { get; set; }
 }
 ```
 
