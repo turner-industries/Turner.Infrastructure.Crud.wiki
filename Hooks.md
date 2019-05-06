@@ -13,7 +13,7 @@ Hook functions are registered using the profile's `AddRequestHook` overload with
 
 ### `IRequestHook` Instance
 `IRequestHook` is an interface that provides a blueprint for creating reusable **request hooks**; it requires implementing a single method:
-```
+``` C#
 public interface IRequestHook<in TRequest>
 {
     Task Run(TRequest request, CancellationToken token = default(CancellationToken));
@@ -49,7 +49,7 @@ Hook functions are registered using the profile's `AddResultHook` overload with 
 
 ### `IResultHook` Instance
 `IResultHook` is an interface that provides a blueprint for creating reusable **result hooks**; it requires implementing a single method:
-```
+``` C#
 public interface IResultHook<in TRequest, TResult>
 {
     Task<TResult> Run(TRequest request, TResult result, CancellationToken token = default(CancellationToken));
@@ -82,7 +82,7 @@ Hook functions are registered using the [Entity Configuration Builder's](https:/
 
 ### `IEntityHook` Instance
 `IEntityHook` is an interface that provides a blueprint for creating reusable **entity hooks**; it requires implementing a single method:
-```
+``` C#
 public interface IEntityHook<in TRequest, in TEntity>
     where TEntity : class
 {
@@ -117,7 +117,7 @@ Hook functions are registered using the [Entity Configuration Builder's](https:/
 
 ### `IItemHook` Instance
 `IItemHook` is an interface that provides a blueprint for creating reusable **item hooks**; it requires implementing a single method:
-```
+``` C#
 public interface IItemHook<in TRequest, TItem>
 {
     Task<TItem> Run(TRequest request, TItem item, CancellationToken token = default(CancellationToken));
