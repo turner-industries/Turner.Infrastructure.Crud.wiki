@@ -8,10 +8,10 @@ A get all request will retrieve all entities of a single type from the data stor
 #### `GetAllResult`
 This request handler will **not** return a `TOut` object, but rather a `GetAllResult<TOut>` object:
 
-```
-public class GetAllResult<TOut>
+``` C#
+public class GetAllResult<TOut> : IResultCollection<TOut>
 {
-    public List<TOut> Items { get; }
+    public List<TOut> Items { get; set; }
 }
 ```
 
