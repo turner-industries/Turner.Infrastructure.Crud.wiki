@@ -11,10 +11,10 @@ A merge request will attempt to retrieve one or more entities from the data stor
 #### `MergeResult`
 This request handler will **not** return a `TOut` object, but rather an `MergeResult<TOut>` object:
 
-```
-public class MergeResult<TOut>
+``` C#
+public class MergeResult<TOut> : IResultCollection<TOut>
 {
-    public List<TOut> Items { get; }
+    public List<TOut> Items { get; set; }
 }
 ```
 
